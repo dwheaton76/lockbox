@@ -96,7 +96,7 @@
       <button class:active={filter === 'all'} onclick={() => (filter = 'all')}>
         All <span>{vault.entries.length}</span>
       </button>
-      {#each KIND_LIST as kind (kind)}
+      {#each KIND_LIST.filter((k) => k !== 'account') as kind (kind)}
         <button class:active={filter === kind} onclick={() => (filter = kind)}>
           <Icon name={KINDS[kind].icon} size={15} />
           {KINDS[kind].plural} <span>{counts[kind]}</span>
