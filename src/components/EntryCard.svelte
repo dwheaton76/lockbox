@@ -120,6 +120,7 @@
 
 <style>
   .card {
+    min-width: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
@@ -199,6 +200,7 @@
 
   .body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     padding: 0.25rem 1rem 1rem;
     animation: fade 0.18s ease-out;
@@ -211,6 +213,7 @@
   }
   .field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.15rem;
     padding: 0.5rem 0.25rem 0.5rem 0.75rem;
     border-radius: var(--radius-sm);
@@ -258,6 +261,7 @@
     margin: 0;
     color: var(--muted);
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .toolbar {
     display: flex;

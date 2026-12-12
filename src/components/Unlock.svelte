@@ -113,7 +113,8 @@
     display: grid;
     place-items: center;
     min-height: 100dvh;
-    padding: 1.5rem;
+    padding: calc(1.5rem + env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right))
+      calc(1.5rem + env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
   }
   .panel {
     display: grid;

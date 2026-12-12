@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#140f24" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0a17" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4fc" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Lockbox" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="description" content="Lockbox — an encrypted, offline-first vault for passwords, passkeys and API keys." />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss: https://www.googleapis.com https://oauth2.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/icon.svg" />
+    <!-- iOS ignores SVG touch icons, so the home-screen icon needs a PNG. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>Lockbox</title>
   </head>

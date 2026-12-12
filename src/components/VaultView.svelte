@@ -143,15 +143,18 @@
   .shell {
     max-width: 780px;
     margin: 0 auto;
-    padding: env(safe-area-inset-top) 1rem calc(6rem + env(safe-area-inset-bottom));
+    padding: 0 max(1rem, env(safe-area-inset-right)) calc(6rem + env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
   }
   header {
     position: sticky;
     top: 0;
     z-index: 5;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
-    padding: 0.85rem 0 0.75rem;
+    /* The safe-area padding lives on the sticky header so it stays clear of the notch while scrolling. */
+    padding: calc(0.85rem + env(safe-area-inset-top)) 0 0.75rem;
     background: linear-gradient(var(--bg) 80%, transparent);
   }
   .bar {
@@ -256,6 +259,8 @@
 
   main {
     display: grid;
+    /* minmax(0, …) lets cards shrink below their longest unbroken text. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     padding-top: 0.25rem;
   }
@@ -289,7 +294,7 @@
 
   .fab {
     position: fixed;
-    right: max(1.25rem, calc(50vw - 390px + 1rem));
+    right: max(1.25rem, calc(50vw - 390px + 1rem), calc(env(safe-area-inset-right) + 0.5rem));
     bottom: calc(1.25rem + env(safe-area-inset-bottom));
     display: grid;
     place-items: center;
